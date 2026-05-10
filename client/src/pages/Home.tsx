@@ -1,7 +1,7 @@
-import { Button } from "@/components/ui/button";
-import { Link } from "wouter";
-import { Car, Zap, BarChart3, Menu } from "lucide-react";
 import { useState } from "react";
+import { Link } from "wouter";
+import { Car, Zap, BarChart3, Menu, BookOpen, Calculator } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 /**
  * Design Philosophy: Modern Gaming Hub
@@ -46,6 +46,24 @@ export default function Home() {
                 Compare
               </a>
             </Link>
+            <Link href="/builds">
+              <a className="flex items-center gap-2 text-slate-300 hover:text-cyan-400 transition font-medium">
+                <Car className="w-4 h-4" />
+                Builds
+              </a>
+            </Link>
+            <Link href="/guides">
+              <a className="flex items-center gap-2 text-slate-300 hover:text-cyan-400 transition font-medium">
+                <BookOpen className="w-4 h-4" />
+                Guides
+              </a>
+            </Link>
+            <Link href="/calculator">
+              <a className="flex items-center gap-2 text-slate-300 hover:text-cyan-400 transition font-medium">
+                <Calculator className="w-4 h-4" />
+                Calculator
+              </a>
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -75,6 +93,21 @@ export default function Home() {
                 Compare
               </a>
             </Link>
+            <Link href="/builds">
+              <a className="block text-slate-300 hover:text-cyan-400 transition font-medium">
+                Builds
+              </a>
+            </Link>
+            <Link href="/guides">
+              <a className="block text-slate-300 hover:text-cyan-400 transition font-medium">
+                Guides
+              </a>
+            </Link>
+            <Link href="/calculator">
+              <a className="block text-slate-300 hover:text-cyan-400 transition font-medium">
+                Calculator
+              </a>
+            </Link>
           </div>
         )}
       </nav>
@@ -86,12 +119,12 @@ export default function Home() {
             ERLC <span className="text-cyan-400">Ultimate Hub</span>
           </h1>
           <p className="text-xl text-slate-400 mb-8">
-            Your complete database for vehicles, weapons, and performance comparisons in Emergency Response: Liberty County
+            Your complete database for vehicles, weapons, builds, and performance analysis in Emergency Response: Liberty County
           </p>
         </div>
 
         {/* Feature Cards */}
-        <div className="grid md:grid-cols-3 gap-6 mb-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
           {/* Vehicles Card */}
           <Link href="/vehicles">
             <a className="group relative overflow-hidden rounded-lg border border-slate-700 bg-slate-800/50 p-8 hover:border-cyan-400/50 hover:bg-slate-800/80 transition-all duration-300 cursor-pointer">
@@ -142,21 +175,80 @@ export default function Home() {
               </div>
             </a>
           </Link>
+
+          {/* Builds Card */}
+          <Link href="/builds">
+            <a className="group relative overflow-hidden rounded-lg border border-slate-700 bg-slate-800/50 p-8 hover:border-cyan-400/50 hover:bg-slate-800/80 transition-all duration-300 cursor-pointer">
+              <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="relative z-10">
+                <Car className="w-12 h-12 text-cyan-400 mb-4 group-hover:scale-110 transition-transform" />
+                <h2 className="text-2xl font-bold text-white mb-2">My Builds</h2>
+                <p className="text-slate-400 mb-4">
+                  Create and save your favorite vehicle + weapon loadouts for quick access.
+                </p>
+                <Button className="bg-cyan-600 hover:bg-cyan-700 text-white w-full">
+                  Create Builds
+                </Button>
+              </div>
+            </a>
+          </Link>
+
+          {/* Guides Card */}
+          <Link href="/guides">
+            <a className="group relative overflow-hidden rounded-lg border border-slate-700 bg-slate-800/50 p-8 hover:border-cyan-400/50 hover:bg-slate-800/80 transition-all duration-300 cursor-pointer">
+              <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="relative z-10">
+                <BookOpen className="w-12 h-12 text-cyan-400 mb-4 group-hover:scale-110 transition-transform" />
+                <h2 className="text-2xl font-bold text-white mb-2">Guides</h2>
+                <p className="text-slate-400 mb-4">
+                  Expert recommendations for fastest vehicles, best budget builds, and top weapons.
+                </p>
+                <Button className="bg-cyan-600 hover:bg-cyan-700 text-white w-full">
+                  View Guides
+                </Button>
+              </div>
+            </a>
+          </Link>
+
+          {/* Calculator Card */}
+          <Link href="/calculator">
+            <a className="group relative overflow-hidden rounded-lg border border-slate-700 bg-slate-800/50 p-8 hover:border-cyan-400/50 hover:bg-slate-800/80 transition-all duration-300 cursor-pointer">
+              <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="relative z-10">
+                <Calculator className="w-12 h-12 text-cyan-400 mb-4 group-hover:scale-110 transition-transform" />
+                <h2 className="text-2xl font-bold text-white mb-2">Calculator</h2>
+                <p className="text-slate-400 mb-4">
+                  Calculate job profitability, ROI, and break-even time for your loadouts.
+                </p>
+                <Button className="bg-cyan-600 hover:bg-cyan-700 text-white w-full">
+                  Calculate ROI
+                </Button>
+              </div>
+            </a>
+          </Link>
         </div>
 
         {/* Stats Section */}
-        <div className="grid md:grid-cols-3 gap-8 text-center py-12 border-t border-slate-700">
+        <div className="grid md:grid-cols-5 gap-8 text-center py-12 border-t border-slate-700">
           <div>
             <div className="text-4xl font-bold text-cyan-400 mb-2">68+</div>
-            <p className="text-slate-400">Civilian Vehicles</p>
+            <p className="text-slate-400">Vehicles</p>
           </div>
           <div>
             <div className="text-4xl font-bold text-cyan-400 mb-2">33+</div>
-            <p className="text-slate-400">Weapons Available</p>
+            <p className="text-slate-400">Weapons</p>
+          </div>
+          <div>
+            <div className="text-4xl font-bold text-cyan-400 mb-2">6</div>
+            <p className="text-slate-400">Tools</p>
+          </div>
+          <div>
+            <div className="text-4xl font-bold text-cyan-400 mb-2">∞</div>
+            <p className="text-slate-400">Builds</p>
           </div>
           <div>
             <div className="text-4xl font-bold text-cyan-400 mb-2">100%</div>
-            <p className="text-slate-400">Wiki Accurate Data</p>
+            <p className="text-slate-400">Accurate</p>
           </div>
         </div>
       </section>

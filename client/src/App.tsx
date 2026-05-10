@@ -8,6 +8,9 @@ import Home from "./pages/Home";
 import Vehicles from "./pages/Vehicles";
 import Weapons from "./pages/Weapons";
 import Comparison from "./pages/Comparison";
+import Builds from "./pages/Builds";
+import Guides from "./pages/Guides";
+import Calculator from "./pages/Calculator";
 
 
 function Router() {
@@ -17,6 +20,9 @@ function Router() {
       <Route path="/vehicles" component={Vehicles} />
       <Route path="/weapons" component={Weapons} />
       <Route path="/comparison" component={Comparison} />
+      <Route path="/builds" component={Builds} />
+      <Route path="/guides" component={Guides} />
+      <Route path="/calculator" component={Calculator} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
