@@ -11,6 +11,8 @@ import Comparison from "./pages/Comparison";
 import Builds from "./pages/Builds";
 import Guides from "./pages/Guides";
 import Calculator from "./pages/Calculator";
+import Leaderboard from "./pages/Leaderboard";
+import Community from "./pages/Community";
 
 
 function Router() {
@@ -23,6 +25,8 @@ function Router() {
       <Route path="/builds" component={Builds} />
       <Route path="/guides" component={Guides} />
       <Route path="/calculator" component={Calculator} />
+      <Route path="/leaderboard" component={Leaderboard} />
+      <Route path="/community" component={Community} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
@@ -40,7 +44,6 @@ function App() {
     <ErrorBoundary>
       <ThemeProvider
         defaultTheme="light"
-        // switchable
       >
         <TooltipProvider>
           <Toaster />
